@@ -1,12 +1,15 @@
 # Example labels file for the sync_labels workflow - copy it to .github/labels.yml of your repository.
 # Documentation: https://github.com/A3-AZ/a3_workflows/tree/main/sync_labels
 #
-# This is the standard pr/* label set. release-drafter sorts pull requests into changelog categories by
-# these labels, and validate_pr_label can require one of them on every pull request. Adjust the list to
-# your project - the file in your repository is the source of truth, this one is only an example.
+# This is the standard label set: pr/* for pull requests, i/* for issues.
+# - pr/*: release-drafter sorts pull requests into changelog categories by these labels, and
+#   validate_pr_label can require one of them on every pull request (use label-pattern: pr/*).
+# - i/*:  triage of issues - what the issue is about and what happens with it. Not read by any workflow.
+# Adjust the list to your project - the file in your repository is the source of truth, this one is only an example.
 #
 # Colors are hex without "#" and MUST be quoted, otherwise YAML reads e.g. 000000 as the number 0.
 # Color scheme: one color per changelog category - lighter shade = less significant label of the same category.
+# Issue type labels share the color of the matching pr/* label; issue status labels are muted.
 
 settings:
   # false: only create/update the labels listed below
@@ -44,3 +47,31 @@ labels:
   - name: "pr/ignore"
     color: "e1e4e8"
     description: "Excluded from the changelog"
+
+  # Issues - type
+  - name: "i/bug"
+    color: "d73a4a"
+    description: "Issue: something does not work as intended"
+  - name: "i/feature"
+    color: "0e8a16"
+    description: "Issue: request for a new feature"
+  - name: "i/improvement"
+    color: "5ebd6b"
+    description: "Issue: request to improve an existing feature"
+  - name: "i/question"
+    color: "0075ca"
+    description: "Issue: question about usage or behavior"
+
+  # Issues - status
+  - name: "i/needs-info"
+    color: "fbca04"
+    description: "Issue: waiting for more information from the reporter"
+  - name: "i/confirmed"
+    color: "c5def5"
+    description: "Issue: reproduced or accepted"
+  - name: "i/duplicate"
+    color: "e1e4e8"
+    description: "Issue: duplicate of another issue"
+  - name: "i/wontfix"
+    color: "e1e4e8"
+    description: "Issue: will not be done"

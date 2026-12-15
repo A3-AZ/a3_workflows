@@ -55,8 +55,8 @@ class LoadConfigTest(unittest.TestCase):
     def test_example_file_is_valid(self):
         labels, remove_unlisted = sync_labels.load_config(EXAMPLE)
         self.assertTrue(remove_unlisted)
-        self.assertEqual(len(labels), 10)
-        self.assertTrue(all(label["name"].startswith("pr/") for label in labels))
+        self.assertEqual(len(labels), 18)
+        self.assertTrue(all(label["name"].startswith(("pr/", "i/")) for label in labels))
 
     def test_normalizes_color_and_description(self):
         labels, remove_unlisted = sync_labels.load_config(self.config("""
@@ -174,7 +174,7 @@ class MainTest(unittest.TestCase):
         self.assertIn("[DRY RUN] Update: pr/new (was 'PR/New')", out)
         self.assertIn("[DRY RUN] Delete: bug", out)
         self.assertIn("Unchanged: pr/fix", out)
-        self.assertIn("8 created, 1 updated, 1 deleted, 1 unchanged", out)
+        self.assertIn("16 created, 1 updated, 1 deleted, 1 unchanged", out)
 
     def test_apply_calls_gh(self):
         code, calls, _ = self.run_main()
@@ -182,7 +182,7 @@ class MainTest(unittest.TestCase):
         self.assertIn(("label", "edit", "PR/New", "--name", "pr/new", "--color", "0e8a16",
                        "--description", "New feature - Changelog: Features"), calls)
         self.assertIn(("label", "delete", "bug", "--yes"), calls)
-        self.assertEqual(sum(1 for c in calls if c[1] == "create"), 8)
+        self.assertEqual(sum(1 for c in calls if c[1] == "create"), 16)
         self.assertFalse(any(c[1] == "edit" and c[2] == "pr/fix" for c in calls))
 
     def test_invalid_config_makes_no_calls(self):
@@ -221,7 +221,7 @@ class MainTest(unittest.TestCase):
             with open(summary, encoding="utf-8") as f:
                 text = f.read()
         self.assertIn("dry run", text)
-        self.assertIn("| 8 | 1 | 1 | 1 |", text)
+        self.assertIn("| 16 | 1 | 1 | 1 |", text)
 
 
 class GhTest(unittest.TestCase):
