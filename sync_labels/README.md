@@ -42,7 +42,12 @@ labels:
 - `remove_unlisted` defaults to `false` when it is missing. Deleting a label removes it from every issue and pull request - run a dry run first.
 - The file is checked completely before any change is made: an invalid color, a missing name or a duplicate name stops the run without touching any label.
 
-[`example/labels.yml`](example/labels.yml) is the standard `pr/*` label set that `release-drafter` sorts into changelog categories.
+[`example/labels.yml`](example/labels.yml) is the standard label set:
+
+- `pr/*` for pull requests, which `release-drafter` sorts into changelog categories. If you use [`validate_pr_label`](../validate_pr_label/), set `label-pattern: pr/*`, so an `i/*` label put on a pull request by mistake does not count.
+- `i/*` for issues: the type (`i/bug`, `i/feature`, `i/improvement`, `i/question`) shares the color of the matching `pr/*` label, the status (`i/needs-info`, `i/confirmed`, `i/duplicate`, `i/wontfix`) is muted. No workflow reads them.
+
+With `remove_unlisted: true`, GitHub's default labels (`bug`, `enhancement`, ...) are deleted - the `i/*` labels replace them.
 
 ## Secrets
 
@@ -68,4 +73,5 @@ The wrapper must grant `issues: write` (labels are managed through the issues pe
 
 ## Changelog
 
+- Example labels file: `i/*` issue labels (type and status) added next to the `pr/*` set.
 - Initial version: based on the `sync_labels` workflow and `tools/sync_labels.py` of ZRN-Mod-Template. The script now ships with the action, the labels file path is an input, the whole file is validated before any change, and the result is written to the job summary.
